@@ -1,0 +1,63 @@
+Script started on 2026-11-26 02:14:56-06:00 [COMMAND="./minishell" TERM="xterm-256color" TTY="/dev/pts/7" COLUMNS="54" LINES="13"]
+minishell> pwd
+/home/toyak/MiniShell/src
+minishell> cd
+minishell> pwd
+/home/toyak
+minishell> cd /tmp
+minishell> pwd
+/tmp
+minishell> cd . /np o/sy uch/dir
+cd: No such file or directory
+minishell> pwd
+/tmp
+minishell> echo Hello World
+Hello World
+minishell> help
+MiniShell supported commands:
+cd [dir] - Change directory
+help - Display help
+exit - Exit MiniShell
+Supported operators: & > >> < |
+minishell> invalidcommand
+minishell: invalidcommand: No such file or directory
+minishell> sleep 10 &
+[18017]
+minishell> ps
+    PID TTY          TIME CMD
+  17608 pts/8    00:00:00 minishell
+  18017 pts/8    00:00:00 sleep
+  18045 pts/8    00:00:00 ps
+minishell> ps
+    PID TTY          TIME CMD
+  17608 pts/8    00:00:00 minishell
+  18017 pts/8    00:00:00 sleep
+  18154 pts/8    00:00:00 ps
+[18017] done
+minishell> echo Hello > test.txt
+minishell> cat < test.txt
+Hello
+minishell> echo World >> test.txt
+minishell> cat test.txt | wc -w
+2
+minishell> cat < missing.txt
+missing.txt: No such file or directory
+minishell> echo Hello >
+minishell: missing command or filename
+minishell> ls |
+minishell: missing command before or after |
+minishell> ls | grep c | wc -l
+minishell: multiple pipes are not supported
+minishell> sleep & 5
+minishell: invalid use of &
+minishell> date > date.txt &
+minishell: unsupported combination
+minishell> ^B  ls | sort > files.txt
+minishell: unsupported combination
+minishell> echo Testing Completed
+Testing Completed
+minishell> seq 1 20 | wc -l
+20
+minishell> exit
+
+Script done on 2026-11-26 02:17:23-06:00 [COMMAND_EXIT_CODE="0"]
